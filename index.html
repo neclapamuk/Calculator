@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Calculator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-label="Hesap makinesi">
+      <header class="app__header">
+        <div>
+          <h1 class="app__title">My Calculator</h1>
+          <p class="app__subtitle">İfade yaz, hesapla.</p>
+        </div>
+        <div class="app__badge" aria-hidden="true">purple × green</div>
+      </header>
+
+      <section class="calc" role="region" aria-label="Hesap makinesi paneli">
+        <div class="display">
+          <label class="sr-only" for="display">Ekran</label>
+          <input
+            id="display"
+            class="display__input"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Örn: (12+3)*4/2"
+            aria-label="Hesap makinesi ekranı"
+          />
+          <div class="display__meta">
+            <span id="hint" class="display__hint">Enter veya = ile hesapla</span>
+            <span id="status" class="display__status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="keys" aria-label="Tuş takımı">
+          <button class="key key--muted" data-action="clear" type="button">Clear</button>
+          <button class="key key--muted" data-action="backspace" type="button">&larr;</button>
+          <button class="key key--op" data-value="(" type="button">(</button>
+          <button class="key key--op" data-value=")" type="button">)</button>
+
+          <button class="key" data-value="7" type="button">7</button>
+          <button class="key" data-value="8" type="button">8</button>
+          <button class="key" data-value="9" type="button">9</button>
+          <button class="key key--op" data-value="/" type="button">/</button>
+
+          <button class="key" data-value="4" type="button">4</button>
+          <button class="key" data-value="5" type="button">5</button>
+          <button class="key" data-value="6" type="button">6</button>
+          <button class="key key--op" data-value="*" type="button">*</button>
+
+          <button class="key" data-value="1" type="button">1</button>
+          <button class="key" data-value="2" type="button">2</button>
+          <button class="key" data-value="3" type="button">3</button>
+          <button class="key key--op" data-value="-" type="button">-</button>
+
+          <button class="key key--wide" data-value="0" type="button">0</button>
+          <button class="key" data-value="." type="button">.</button>
+          <button class="key key--equal" data-action="equal" type="button">=</button>
+          <button class="key key--op" data-value="+" type="button">+</button>
+        </div>
+      </section>
+
+      <footer class="app__footer">
+        <span class="kbd">Enter</span> hesapla • <span class="kbd">Backspace</span> sil • <span class="kbd">Esc</span> temizle
+      </footer>
+    </main>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
